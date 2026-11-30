@@ -24,6 +24,15 @@ function Projects() {
       featured: true,
     },
     {
+      title: "Clean BOT Lab",
+      description:
+        "This project improves the visualization and understanding of modular memory, featuring a clean and intuitive interface.",
+      tech: ["Ollama", "Python", "NODE.js", "JavaScript"],
+      github: "https://github.com/DoctorSolo/Clean-BOT-Lab",
+      demo: "https://github.com/DoctorSolo/Clean-BOT-Lab",
+      featured: true,
+    },
+    {
       title: "Geocode Aplication with Google Cloud",
       description:
         "This project show some descriptions about a geographic coordinates. It's one of my first ones python projects. The base is in tkinter and I used Google Cloud API to map and Gemini.",

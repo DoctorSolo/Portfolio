@@ -60,7 +60,7 @@ function About() {
               <br />
               <p>
                 My technical toolkit includes <strong>ASP.NET Core</strong>,{" "}
-                <strong>Python</strong>,<strong>TypeScript</strong>,{" "}
+                <strong>Python</strong>,<strong>JavaScript</strong>,{" "}
                 <strong>React</strong>, and <strong>Tailwind CSS</strong>. I
                 thrive in dynamic environments, constantly seeking to write
                 clean, maintainable code.

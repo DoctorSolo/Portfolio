@@ -51,7 +51,13 @@ function Certificates() {
       icon: <FaAward className="text-yellow-400" />,
     },
     {
-      name: "DevFest Triângulo",
+      name: "DevFest Triângulo 2026",
+      issuer: "DevFest",
+      date: "2026",
+      icon: <FaAward className="text-yellow-400" />,
+    },
+    {
+      name: "DevFest Triângulo 2025",
       issuer: "DevFest",
       date: "2025",
       icon: <FaAward className="text-yellow-400" />,
