@@ -1,39 +1,36 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
-import fundo from "./assets/Terra5.png";
-import About from "./components/About";
-import Home from "./components/Home";
+import { MotionConfig } from "framer-motion";
+import background from "./assets/Terra5.webp";
 import Header from "./components/Header";
-import Certificate from "./components/Certificate";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+import Home from "./components/Home";
+import About from "./components/About";
+import Experience from "./components/Experience";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Certificates from "./components/Certificates";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import "./App.css";
 
 function App() {
   return (
-    <>
-      {/* Fundo fixo - ocupa a tela toda */}
-      <div className="fixed inset-0 -z-10 bg-fixed bg-cover bg-center bg-[url('./assets/Terra5.png')]">
-        {/* Overlay para escurecer */}
-        <div className="absolute inset-0 bg-linear-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20 bg-black/40" />
+    <MotionConfig reducedMotion="user">
+      {/* Fundo fixo: a arte do Blender, escurecida mais embaixo para o texto ler bem */}
+      <div aria-hidden="true" className="fixed inset-0 -z-10">
+        <img src={background} alt="" className="h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 bg-linear-to-b from-night/25 via-night/55 to-night/85" />
       </div>
 
-      {/* Conteúdo - rola por cima */}
-      <div className="relative z-10">
-        <Header />
+      <Header />
+      <main>
         <Home />
         <About />
+        <Experience />
         <Skills />
-        <Certificate />
         <Projects />
+        <Certificates />
         <Contact />
-        <Footer />
-      </div>
-    </>
+      </main>
+      <Footer />
+    </MotionConfig>
   );
 }
 

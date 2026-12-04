@@ -1,112 +1,91 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
+@import "@fontsource-variable/orbitron";
+@import "@fontsource-variable/exo-2";
 
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Paleta tirada da arte do fundo (Terra5):
+   céu, anel lilás, oceano, brilho aqua e o azul-noite das sombras. */
+@theme {
+  --font-sans: "Exo 2 Variable", system-ui, sans-serif;
+  --font-display: "Orbitron Variable", "Exo 2 Variable", sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --color-sky: #cfe3f3;
+  --color-ring: #e3d4ff;
+  --color-ocean: #3f6fd1;
+  --color-aqua: #7dd3fc;
+  --color-night: #0a1426;
+  --color-ink: #eef4fb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background: var(--color-night);
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  #root {
-    width: 100%; /* ← Mude de 1126px para 100% */
-    max-width: 100%;
-    margin: 0 auto; /* ← Mude de 0 auto para 0 */
-    text-align: center;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-  }
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* Vidro Aero: reflexo no topo, blur saturado e sombra azul-noite.
+   glass-panel para blocos grandes, glass para itens menores. */
+@utility glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.035));
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 28px rgb(4 10 24 / 0.35);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+@utility glass-panel {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.10), transparent 60%),
+    linear-gradient(180deg, rgb(20 34 64 / 0.55), rgb(10 20 38 / 0.65));
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.13);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -1px 0 rgb(125 211 252 / 0.08),
+    0 18px 50px rgb(4 10 24 / 0.45);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Texto com brilho de vidro, nas cores do anel e do céu. */
+@utility text-aero {
+  background: linear-gradient(180deg, #ffffff 0%, var(--color-sky) 45%, var(--color-ring) 70%, var(--color-aqua) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pixel art sem suavização. */
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+/* Barra do header e do footer: vidro escuro, para não acinzentar sobre o céu. */
+@utility glass-bar {
+  background: linear-gradient(180deg, rgb(10 20 38 / 0.72), rgb(10 20 38 / 0.55));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.10), 0 6px 24px rgb(4 10 24 / 0.35);
 }

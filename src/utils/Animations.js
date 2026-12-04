@@ -1,6 +1,7 @@
-export const fadeInUp = {
-  initial: { opacity: 0, scale: 0.8, y: 20 },
-  whileInView: { opacity: 1, scale: 1, y: 0 },
-  exit: { opacity: 0, scale: 0.8, y: 20 },
-  viewport: { once: false, amount: 0.1 },
+// Entrada única e discreta, só na primeira vez que o elemento aparece.
+export const reveal = {
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.5, ease: "easeOut" },
 };

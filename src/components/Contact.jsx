@@ -1,187 +1,103 @@
-// src/components/Contact.jsx
-import { useState, useRef } from "react";
-import {
-  FaEnvelope,
-  FaUser,
-  FaPaperPlane,
-  FaCheckCircle,
-  FaExclamationCircle,
-} from "react-icons/fa";
-import emailjs from "@emailjs/browser";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { fadeInUp } from "../utils/Animations";
+import emailjs from "@emailjs/browser";
+import { FaPaperPlane, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
+import SectionHeader from "./SectionHeader";
+import { reveal } from "../utils/Animations";
+
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+const emptyForm = { name: "", email: "", message: "" };
+const inputClass =
+  "w-full rounded-2xl border border-white/15 bg-night/40 px-4 py-3 text-ink placeholder-sky/40 transition-colors focus:border-aqua focus:outline-none";
 
 function Contact() {
-  const form = useRef();
-  const [isSent, setIsSent] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const form = useRef(null);
+  const [formData, setFormData] = useState(emptyForm);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errorMessage, setErrorMessage] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
 
-  // This is your EmailJS Tokens
-  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID; // Seu Service ID
-  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID; // Seu Template ID
-  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY; // Sua Public Key
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
     setErrorMessage("");
 
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      setStatus("error");
+      setErrorMessage("The contact form isn't set up yet. Reach me on LinkedIn or GitHub in the meantime.");
+      return;
+    }
+
+    setStatus("sending");
     try {
-      const result = await emailjs.sendForm(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        form.current,
-        PUBLIC_KEY,
-      );
-
-      console.log("SUCCESS!", result.text);
-      setIsSent(true);
-      setFormData({ name: "", email: "", message: "" });
-
-      setTimeout(() => {
-        setIsSent(false);
-      }, 5000);
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, { publicKey: PUBLIC_KEY });
+      setStatus("sent");
+      setFormData(emptyForm);
     } catch (error) {
-      console.error("FAILED...", error);
-
-      // Mensagens de erro mais descritivas
-      if (error.text?.includes("Forbidden")) {
-        setErrorMessage("Erro de autenticação. Verifique sua Public Key.");
-      } else if (error.text?.includes("not found")) {
-        setErrorMessage(
-          "Erro de configuração. Verifique Service ID e Template ID.",
-        );
-      } else if (error.text?.includes("network")) {
-        setErrorMessage("Erro de rede. Verifique sua conexão com a internet.");
-      } else {
-        setErrorMessage("Erro ao enviar mensagem. Tente novamente.");
-      }
-
-      alert(`Erro: ${errorMessage}`);
-    } finally {
-      setIsLoading(false);
+      if (import.meta.env.DEV) console.error("EmailJS error:", error);
+      setStatus("error");
+      setErrorMessage(
+        navigator.onLine
+          ? "Your message wasn't sent. Try again in a moment, or reach me on LinkedIn."
+          : "You're offline. Check your connection and send it again.",
+      );
     }
   };
 
   return (
-    <motion.section {...fadeInUp} id="contact" className="py-20 px-4">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
-          <span className="text-blue-400">Contact</span> Me
-        </h2>
-        <div className="w-24 h-1 bg-linear-to-r from-blue-400 to-purple-400 mx-auto mb-4 rounded-full" />
-        {/* <h6 className="text-center text-white/50 mb-12 max-w-2xl mx-auto">
-          Tem alguma pergunta ou quer trabalhar comigo? Fique à vontade para me
-          enviar uma mensagem!
-        </h6> */}
+    <section id="contact" aria-labelledby="contact-title" className="px-4 py-20 md:py-28">
+      <div className="mx-auto max-w-3xl">
+        <SectionHeader id="contact" title="Contact" intro="Have a question, an idea or an opportunity? Send me a message and I'll reply by email." />
 
-        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
-          {isSent ? (
-            <div className="text-center py-8">
-              <FaCheckCircle className="text-green-400 text-5xl mx-auto mb-4" />
-              <h3 className="text-white text-xl font-semibold mb-2">
-                Message Sent!
-              </h3>
-              <p className="text-white/50">
-                I will be in touch soon. Thank you!
-              </p>
+        <motion.div {...reveal} className="glass-panel rounded-[2rem] p-6 sm:p-10">
+          {status === "sent" ? (
+            <div role="status" className="py-8 text-center">
+              <FaCheckCircle aria-hidden="true" className="mx-auto mb-4 text-5xl text-aqua" />
+              <h3 className="text-xl font-semibold text-ink">Message sent</h3>
+              <p className="mt-2 text-sky/75">Thanks! I'll get back to you soon.</p>
+              <button type="button" onClick={() => setStatus("idle")} className="mt-6 rounded-full border border-white/15 px-5 py-2 text-sm text-ink hover:bg-white/10">
+                Send another message
+              </button>
             </div>
           ) : (
-            <form ref={form} onSubmit={handleSubmit} className="space-y-6">
-              {/* Nome */}
-              <div>
-                <label className="block text-white/70 text-sm font-medium mb-2">
-                  <FaUser className="inline mr-2" />
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-blue-400 focus:outline-none transition-colors"
-                  placeholder="Enter your name"
-                />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-white/70 text-sm font-medium mb-2">
-                  <FaEnvelope className="inline mr-2" />
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-blue-400 focus:outline-none transition-colors"
-                  placeholder="Enter your email"
-                />
-              </div>
-
-              {/* Mensagem */}
-              <div>
-                <label className="block text-white/70 text-sm font-medium mb-2">
-                  Your Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-blue-400 focus:outline-none transition-colors resize-none"
-                  placeholder="Enter your message..."
-                ></textarea>
-              </div>
-
-              {/* Mensagem de erro */}
-              {errorMessage && (
-                <div className="p-3 bg-red-500/10 border border-red-400/20 rounded-lg text-red-400 text-sm flex items-center gap-2">
-                  <FaExclamationCircle />
-                  {errorMessage}
+            <form ref={form} onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-sky">Name</label>
+                  <input id="contact-name" type="text" name="name" autoComplete="name" required value={formData.name} onChange={handleChange} className={inputClass} placeholder="Your name" />
                 </div>
+                <div>
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-sky">Email</label>
+                  <input id="contact-email" type="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} className={inputClass} placeholder="you@example.com" />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-sky">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required value={formData.message} onChange={handleChange} className={`${inputClass} resize-none`} placeholder="What would you like to talk about?" />
+              </div>
+
+              {status === "error" && (
+                <p role="alert" className="flex items-start gap-2 rounded-2xl border border-red-300/30 bg-red-400/10 p-3 text-sm text-red-200">
+                  <FaExclamationCircle aria-hidden="true" className="mt-0.5 shrink-0" /> {errorMessage}
+                </p>
               )}
 
-              {/* Botão */}
               <button
                 type="submit"
-                disabled={isLoading}
-                className="w-full py-3 bg-linear-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 rounded-lg text-white font-medium transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                disabled={status === "sending"}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-b from-white to-sky py-3 font-semibold text-night shadow-[inset_0_1px_0_white,0_8px_24px_rgba(125,211,252,0.25)] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60"
               >
-                {isLoading ? (
-                  <span className="flex items-center gap-2">
-                    <span className="animate-spin">⏳</span>
-                    Sending...
-                  </span>
-                ) : (
-                  <>
-                    <FaPaperPlane />
-                    Send Message
-                  </>
-                )}
+                <FaPaperPlane aria-hidden="true" />
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
