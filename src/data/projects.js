@@ -3,8 +3,8 @@
 // image: importe a captura de tela no topo do arquivo e passe a variável aqui.
 //        Um texto como "src/assets/x.webp" funciona no `npm run dev`, mas some no build:
 //        a pasta src/ não vai para o dist/. O import faz o Vite copiar e renomear o arquivo.
-import ezdinPrint from "../assets/EZDIN-PRINT.webp";
-import cleanBotLabPrint from "../assets/CLEAN_BOT_LAB-PRINT.webp";
+import ezdinPrint from "../assets/PRINT-Ezdin.webp";
+import cleanBotLabPrint from "../assets/PRINT-CleanBotLab.webp";
 
 export const projects = [
   {
