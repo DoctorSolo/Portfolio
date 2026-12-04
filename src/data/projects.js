@@ -1,6 +1,11 @@
 // featured: true destaca o card (use em no máximo 3).
 // demo: null esconde o botão de demo.
-// image: importe uma captura de tela de ../assets e passe aqui para mostrar no card.
+// image: importe a captura de tela no topo do arquivo e passe a variável aqui.
+//        Um texto como "src/assets/x.webp" funciona no `npm run dev`, mas some no build:
+//        a pasta src/ não vai para o dist/. O import faz o Vite copiar e renomear o arquivo.
+import ezdinPrint from "../assets/EZDIN-PRINT.webp";
+import cleanBotLabPrint from "../assets/CLEAN_BOT_LAB-PRINT.webp";
+
 export const projects = [
   {
     title: "Ezdin",
@@ -9,7 +14,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "Node.js", "PostgreSQL", "Python"],
     github: "https://github.com/DoctorSolo/ezdin-frontend",
     demo: "https://ezdin-frontend.vercel.app/login",
-    image: "src/assets/EZDIN-PRINT.webp",
+    image: ezdinPrint,
     featured: true,
   },
   {
@@ -19,7 +24,7 @@ export const projects = [
     tech: ["Python", "Ollama", "Node.js", "JavaScript"],
     github: "https://github.com/DoctorSolo/Clean-BOT-Lab",
     demo: null,
-    image: "src/assets/CLEAN_BOT_LAB-PRINT.webp",
+    image: cleanBotLabPrint,
     featured: true,
   },
   {
@@ -29,7 +34,7 @@ export const projects = [
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "GitHub Actions"],
     github: "https://github.com/DoctorSolo/Portfolio",
     demo: "https://miguel-eduardo.vercel.app/",
-    image: "public/og-image.jpg",
+    image: "/og-image.jpg",
     featured: true,
   },
   {

@@ -17,18 +17,23 @@ function Experience() {
         <SectionHeader id="experience" title="Experience & education" />
 
         {/* Linha do tempo: um anel brilhante marca cada etapa */}
-        <ol className="relative space-y-6 border-l border-white/15 pl-8 sm:pl-10">
+        {/* A linha vertical (before:) fica no centro da coluna dos ícones: size-9 = 2.25rem, metade = 1.125rem */}
+        <ol className="relative space-y-6 before:absolute before:inset-y-0 before:left-[1.125rem] before:w-px before:bg-white/15">
           {experience.map((item) => {
             const Icon = icons[item.kind];
             return (
-              <motion.li {...reveal} key={item.title} className="relative">
+              <motion.li
+                {...reveal}
+                key={item.title}
+                className="grid grid-cols-[2.25rem_1fr] gap-4 sm:gap-6"
+              >
                 <span
                   aria-hidden="true"
-                  className="absolute left-[2.85rem] top-6 grid size-9 place-items-center rounded-full border border-aqua/50 bg-night text-aqua shadow-[0_0_18px_rgba(125,211,252,0.45)] sm:left-[3.35rem]"
+                  className="relative mt-6 grid size-9 place-items-center rounded-full border border-aqua/50 bg-night text-aqua shadow-[0_0_18px_rgba(125,211,252,0.45)]"
                 >
                   <Icon className="text-sm" />
                 </span>
-                <article className="glass-panel rounded-3xl p-6 sm:p-7">
+                <article className="glass-panel min-w-0 rounded-3xl p-6 sm:p-7">
                   <p className="text-sm text-aqua">{item.period}</p>
                   <h3 className="mt-1 text-xl font-semibold text-ink">
                     {item.title}
