@@ -13,7 +13,7 @@ export const experience = [
     kind: "education",
     title: "B.Sc. in Computer Engineering",
     place: "UEMG — Ituiutaba",
-    period: "Mar 2023 – Dec 2028 (expected)",
+    period: "Mar 2023 – Dec 2027 (expected)",
     description: null,
     tags: [],
   },

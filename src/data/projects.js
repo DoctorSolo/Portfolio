@@ -9,7 +9,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "Node.js", "PostgreSQL", "Python"],
     github: "https://github.com/DoctorSolo/ezdin-frontend",
     demo: "https://ezdin-frontend.vercel.app/login",
-    image: null,
+    image: "src/assets/EZDIN-PRINT.webp",
     featured: true,
   },
   {
@@ -19,7 +19,7 @@ export const projects = [
     tech: ["Python", "Ollama", "Node.js", "JavaScript"],
     github: "https://github.com/DoctorSolo/Clean-BOT-Lab",
     demo: null,
-    image: null,
+    image: "src/assets/CLEAN_BOT_LAB-PRINT.webp",
     featured: true,
   },
   {
@@ -29,14 +29,20 @@ export const projects = [
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "GitHub Actions"],
     github: "https://github.com/DoctorSolo/Portfolio",
     demo: "https://miguel-eduardo.vercel.app/",
-    image: null,
+    image: "public/og-image.jpg",
     featured: true,
   },
   {
     title: "Geocode Application with Google Cloud",
     description:
       "Desktop app that describes any geographic coordinate, using the Google Maps API for the map and Gemini or Ollama for the descriptions. One of my first Python projects.",
-    tech: ["Python", "CustomTkinter", "Google Maps API", "Gemini API", "Ollama"],
+    tech: [
+      "Python",
+      "CustomTkinter",
+      "Google Maps API",
+      "Gemini API",
+      "Ollama",
+    ],
     github: "https://github.com/DoctorSolo/Geocode-Aplication-Google-Cloud",
     demo: null,
     image: null,
