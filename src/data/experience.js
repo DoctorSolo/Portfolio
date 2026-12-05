@@ -2,11 +2,11 @@
 export const experience = [
   {
     kind: "work",
-    title: "Software Development Intern",
+    title: "Laboratory Intern",
     place: "UEMG — Ituiutaba",
     period: "Jun 2025 – Present",
     description:
-      "Build Python and Pandas scripts that automate data handling for the electronic components used in the university lab.",
+      "Supported Electronics and Electrical Machines lab classes, tracked component check-ins/outs, and automated inventory checks with a Python/Pandas script.",
     tags: ["Python", "Pandas", "Automation"],
   },
   {
