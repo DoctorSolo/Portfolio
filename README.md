@@ -64,7 +64,7 @@ src/
 
 ### Pré-requisitos
 
-- Node.js (versão 16 ou superior)
+- Node.js 22.12 ou superior
 - npm ou yarn
 
 ### Instalação

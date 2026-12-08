@@ -4,12 +4,10 @@ import { useReducedMotion } from "framer-motion";
 function AnimatedCounter({ target, duration = 1600, suffix = "" }) {
   const reduceMotion = useReducedMotion();
   const [count, setCount] = useState(0);
+  const shouldAnimate = !reduceMotion && target !== 0 && duration > 0;
 
   useEffect(() => {
-    if (reduceMotion || !target) {
-      setCount(target);
-      return;
-    }
+    if (!shouldAnimate) return;
 
     let frame;
     let start = null;
@@ -23,11 +21,11 @@ function AnimatedCounter({ target, duration = 1600, suffix = "" }) {
 
     frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, [target, duration, reduceMotion]);
+  }, [target, duration, shouldAnimate]);
 
   return (
     <>
-      {count}
+      {shouldAnimate ? count : target}
       {suffix}
     </>
   );
