@@ -72,7 +72,7 @@ src/
 1. **Clone o repositório**
 
 ```bash
-git clone https://github.com/DoctorSolo/Portfolio.git
+git clone https://github.com/drsolodev/Portfolio.git
 cd meu-portfolio
 ```
 

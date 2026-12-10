@@ -18,7 +18,7 @@ function Experience() {
 
         {/* Linha do tempo: um anel brilhante marca cada etapa */}
         {/* A linha vertical (before:) fica no centro da coluna dos ícones: size-9 = 2.25rem, metade = 1.125rem */}
-        <ol className="relative space-y-6 before:absolute before:inset-y-0 before:left-[1.125rem] before:w-px before:bg-white/15">
+        <ol className="relative space-y-6 before:absolute before:inset-y-0 before:-left[1.125rem] before:w-px before:bg-white/15">
           {experience.map((item) => {
             const Icon = icons[item.kind];
             return (

@@ -33,7 +33,7 @@ export const projects = [
       "This site. A React and Tailwind portfolio with GitHub stats refreshed daily by a GitHub Actions workflow.",
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "GitHub Actions"],
     github: "https://github.com/DoctorSolo/Portfolio",
-    demo: "https://miguel-eduardo.vercel.app/",
+    demo: "https://migueleduardo.dev/",
     image: "/og-image.jpg",
     featured: true,
   },

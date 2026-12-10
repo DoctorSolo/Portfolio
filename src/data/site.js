@@ -22,9 +22,21 @@ export const navItems = [
 ];
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/DoctorSolo", Icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/migueledu303/", Icon: FaLinkedin },
-  { label: "Bluesky", href: "https://bsky.app/profile/doctorsolo.bsky.social", Icon: SiBluesky },
-  { label: "Discord", href: "https://discord.com/users/534808726570270731/", Icon: FaDiscord },
+  { label: "GitHub", href: "https://github.com/drsolodev", Icon: FaGithub },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/migueleduardodev/",
+    Icon: FaLinkedin,
+  },
+  {
+    label: "Bluesky",
+    href: "https://bsky.app/profile/doctorsolo.bsky.social",
+    Icon: SiBluesky,
+  },
+  {
+    label: "Discord",
+    href: "https://discord.com/users/534808726570270731/",
+    Icon: FaDiscord,
+  },
   { label: "Itch.io", href: "https://dr-solo.itch.io/", Icon: FaItchIo },
 ];
