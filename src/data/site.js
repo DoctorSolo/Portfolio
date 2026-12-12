@@ -30,7 +30,7 @@ export const socials = [
   },
   {
     label: "Bluesky",
-    href: "https://bsky.app/profile/doctorsolo.bsky.social",
+    href: "https://bsky.app/profile/drsolodev.bsky.social",
     Icon: SiBluesky,
   },
   {
@@ -38,5 +38,5 @@ export const socials = [
     href: "https://discord.com/users/534808726570270731/",
     Icon: FaDiscord,
   },
-  { label: "Itch.io", href: "https://dr-solo.itch.io/", Icon: FaItchIo },
+  { label: "Itch.io", href: "https://drsolodev.itch.io/", Icon: FaItchIo },
 ];
